@@ -3,6 +3,9 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
+import Catalog from './pages/Catalog';
+import ProductDetail from './pages/ProductDetail';
+import Checkout from './pages/Checkout';
 import PhasePlaceholder from './pages/PhasePlaceholder';
 
 export default function App() {
@@ -14,46 +17,10 @@ export default function App() {
             <Route path="/" element={<Home />} />
 
             {/* Fase 2 */}
-            <Route
-              path="/catalogo"
-              element={
-                <PhasePlaceholder
-                  title="Catálogo filtrable"
-                  phase="Fase 2"
-                  description="Buscador en tiempo real, filtros por categoría, país/moneda y orden por precio."
-                />
-              }
-            />
-            <Route
-              path="/pais/venezuela"
-              element={
-                <PhasePlaceholder
-                  title="Tienda Venezuela (BCV)"
-                  phase="Fase 2"
-                  description="Catálogo filtrado con precios en bolívares a tasa oficial BCV y Pago Móvil."
-                />
-              }
-            />
-            <Route
-              path="/producto/:slug"
-              element={
-                <PhasePlaceholder
-                  title="Ficha de producto"
-                  phase="Fase 2"
-                  description="Selector de variante/duración, qué incluye, requisitos, FAQ y compra directa."
-                />
-              }
-            />
-            <Route
-              path="/checkout"
-              element={
-                <PhasePlaceholder
-                  title="Checkout multimoneda"
-                  phase="Fase 2"
-                  description="Pago Móvil BCV, Binance Pay, Wally, PayPal, Zelle, Bre-B y PIX con comprobante local."
-                />
-              }
-            />
+            <Route path="/catalogo" element={<Catalog />} />
+            <Route path="/pais/venezuela" element={<Catalog countryMode="ve" />} />
+            <Route path="/producto/:slug" element={<ProductDetail />} />
+            <Route path="/checkout" element={<Checkout />} />
 
             {/* Fase 3 */}
             <Route
