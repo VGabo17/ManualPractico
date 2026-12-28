@@ -9,7 +9,10 @@ import Checkout from './pages/Checkout';
 import Guides from './pages/Guides';
 import GuideDetail from './pages/GuideDetail';
 import Tools from './pages/Tools';
-import PhasePlaceholder from './pages/PhasePlaceholder';
+import Vault from './pages/Vault';
+import Contact from './pages/Contact';
+import About from './pages/About';
+import ReturnsPolicy from './pages/ReturnsPolicy';
 
 export default function App() {
   return (
@@ -31,46 +34,10 @@ export default function App() {
             <Route path="/herramientas" element={<Tools />} />
 
             {/* Fase 4 */}
-            <Route
-              path="/boveda"
-              element={
-                <PhasePlaceholder
-                  title="Mi Bóveda digital"
-                  phase="Fase 4"
-                  description="Historial de pedidos simulados, estados, credenciales y solicitud de reposición."
-                />
-              }
-            />
-            <Route
-              path="/contacto"
-              element={
-                <PhasePlaceholder
-                  title="Centro de Soporte"
-                  phase="Fase 4"
-                  description="Canales rápidos, formulario de tickets en localStorage y chat Manu IA."
-                />
-              }
-            />
-            <Route
-              path="/quienes-somos"
-              element={
-                <PhasePlaceholder
-                  title="Quiénes somos"
-                  phase="Fase 4"
-                  description="Proceso de verificación en 3 pasos y perfiles oficiales antifraude."
-                />
-              }
-            />
-            <Route
-              path="/politica-de-devoluciones"
-              element={
-                <PhasePlaceholder
-                  title="Política de garantía y reposición"
-                  phase="Fase 4"
-                  description="Condiciones claras de corrección o reposición (sin reembolsos en dinero)."
-                />
-              }
-            />
+            <Route path="/boveda" element={<Vault />} />
+            <Route path="/contacto" element={<Contact />} />
+            <Route path="/quienes-somos" element={<About />} />
+            <Route path="/politica-de-devoluciones" element={<ReturnsPolicy />} />
 
             <Route path="*" element={<Home />} />
           </Routes>
