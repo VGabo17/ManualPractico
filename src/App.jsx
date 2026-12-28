@@ -6,6 +6,9 @@ import Home from './pages/Home';
 import Catalog from './pages/Catalog';
 import ProductDetail from './pages/ProductDetail';
 import Checkout from './pages/Checkout';
+import Guides from './pages/Guides';
+import GuideDetail from './pages/GuideDetail';
+import Tools from './pages/Tools';
 import PhasePlaceholder from './pages/PhasePlaceholder';
 
 export default function App() {
@@ -23,36 +26,9 @@ export default function App() {
             <Route path="/checkout" element={<Checkout />} />
 
             {/* Fase 3 */}
-            <Route
-              path="/guias"
-              element={
-                <PhasePlaceholder
-                  title="Centro de guías gratuitas"
-                  phase="Fase 3"
-                  description="Más de 12 guías SEO paso a paso con buscador, categorías y Favoritas."
-                />
-              }
-            />
-            <Route
-              path="/guias/:slug"
-              element={
-                <PhasePlaceholder
-                  title="Detalle de guía"
-                  phase="Fase 3"
-                  description="Estructura paso a paso, tablas comparativas y producto recomendado."
-                />
-              }
-            />
-            <Route
-              path="/herramientas"
-              element={
-                <PhasePlaceholder
-                  title="Suite de herramientas gratuitas"
-                  phase="Fase 3"
-                  description="Calculadora Multimoneda BCV/PayPal y Generador de Ganchos Virales completo."
-                />
-              }
-            />
+            <Route path="/guias" element={<Guides />} />
+            <Route path="/guias/:slug" element={<GuideDetail />} />
+            <Route path="/herramientas" element={<Tools />} />
 
             {/* Fase 4 */}
             <Route
